@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Цінник</title>
+</head>
+
+<body>
+    <main>
+        <h1>Цінник</h1>
+        <p>Введи ціну, і побачиш, як вона виглядатиме на картці акції</p>
+        <div class="field">
+            <label for="price">Ціна</label>
+            <input type="text" id="price" inputmode="decimal" placeholder="99,90" autocomplete="off">
+        </div>
+        <div class="field">
+            <label for="discount">Знижка, %</label>
+            <input type="text" id="discount" inputmode="decimal" placeholder="0" autocomplete="off">
+        </div>
+        <p>На картці: <output id="result" for="price" aria-live="polite"></output></p>
+        <p>Зі знижкою: <output id="final" for="price discount" aria-live="polite"></output></p>
+
+
+    </main>
+
+    <script src="script.js" defer></script>
+</body>
+
+</html>
