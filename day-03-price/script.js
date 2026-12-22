@@ -88,3 +88,21 @@ console.log(parseDiscount("-5")); // null
 console.log(parseDiscount("Luna")); // null
 console.log(parseDiscount("")); // null
 console.log(parseDiscount("12,5")); // 12.5
+
+function getFinalPrice(price, discount) {
+  if (price === null || discount === null) {
+    return null;
+  }
+
+  const discountAmount = (price * discount) / 100;
+  const finalPrice = price - discountAmount;
+
+  return finalPrice;
+}
+
+console.log(getFinalPrice(150, 20)); // 120
+console.log(getFinalPrice(150, 0)); // 150
+console.log(getFinalPrice(150, 100)); // 0
+console.log(getFinalPrice(200, 12.5)); //175
+console.log(getFinalPrice(null, 20)); // null
+console.log(getFinalPrice(150, null)); // null
