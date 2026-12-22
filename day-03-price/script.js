@@ -64,3 +64,27 @@ function formatTotal(total) {
 }
 console.log(formatTotal(12.5));
 console.log(formatTotal(null));
+
+function parseDiscount(value) {
+  const cleanValue = value.trim();
+  if (cleanValue === "") {
+    return null;
+  }
+
+  const withDot = cleanValue.replace(",", ".");
+  const discount = Number(withDot);
+  if (Number.isNaN(discount) || discount < 0 || discount > 100) {
+    return null;
+  }
+
+  return discount;
+}
+
+console.log(parseDiscount("20")); // 20
+console.log(parseDiscount("0")); // 0
+console.log(parseDiscount("100")); // 100
+console.log(parseDiscount("150")); //null
+console.log(parseDiscount("-5")); // null
+console.log(parseDiscount("Luna")); // null
+console.log(parseDiscount("")); // null
+console.log(parseDiscount("12,5")); // 12.5
