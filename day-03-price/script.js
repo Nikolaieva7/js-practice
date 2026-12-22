@@ -19,13 +19,48 @@ console.log(parsePrice("")); // null
 console.log(parsePrice("Luna")); // null
 console.log(parsePrice("-10")); // null
 
+function formatPrice(value) {
+  if (value === null) {
+    return "Ціна за запитом";
+  }
+
+  if (value === 0) {
+    return "Безкоштовно";
+  }
+
+  if (Number.isInteger(value)) {
+    return `${value} грн`;
+  }
+
+  const text = value.toFixed(2).replace(".", ",");
+  return `${text} грн`;
+}
+
+console.log(formatPrice(150)); // 150 грн
+console.log(formatPrice(99.9)); // 99,90 грн
+console.log(formatPrice(0)); // Безкоштовно
+console.log(formatPrice(null)); // Ціна за запитом
+console.log(formatPrice(parsePrice("20,5"))); // 20,50 грн
+console.log(formatPrice(parsePrice("Luna"))); // Ціна за запитом
+
 const priceInput = document.getElementById("price");
 const resultOutput = document.getElementById("result");
 
 function updatePrice() {
   const priceValue = priceInput.value;
   const parsedPrice = parsePrice(priceValue);
-  resultOutput.textContent = parsedPrice;
+  resultOutput.textContent = formatPrice(parsedPrice);
 }
 
 priceInput.addEventListener("input", updatePrice);
+
+function formatTotal(total) {
+  if (total === null) {
+    return "Сума невідома";
+  }
+
+  const text = total.toFixed(2).replace(".", ",");
+  return `${text} грн`;
+}
+console.log(formatTotal(12.5));
+console.log(formatTotal(null));
