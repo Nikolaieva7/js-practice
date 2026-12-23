@@ -43,16 +43,26 @@ console.log(formatPrice(null)); // Ціна за запитом
 console.log(formatPrice(parsePrice("20,5"))); // 20,50 грн
 console.log(formatPrice(parsePrice("Luna"))); // Ціна за запитом
 
+//елементи
 const priceInput = document.getElementById("price");
 const resultOutput = document.getElementById("result");
+const discountInput = document.getElementById("discount");
+const finalOutput = document.getElementById("final");
 
 function updatePrice() {
+  //ціна
   const priceValue = priceInput.value;
   const parsedPrice = parsePrice(priceValue);
   resultOutput.textContent = formatPrice(parsedPrice);
+
+  const discountValue = discountInput.value;
+  const parsedDiscount = parseDiscount(discountValue);
+  const finalPrice = getFinalPrice(parsedPrice, parsedDiscount);
+  finalOutput.textContent = formatPrice(finalPrice);
 }
 
 priceInput.addEventListener("input", updatePrice);
+discountInput.addEventListener("input", updatePrice);
 
 function formatTotal(total) {
   if (total === null) {
