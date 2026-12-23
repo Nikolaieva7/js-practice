@@ -78,7 +78,7 @@ console.log(formatTotal(null));
 function parseDiscount(value) {
   const cleanValue = value.trim();
   if (cleanValue === "") {
-    return null;
+    return 0;
   }
 
   const withDot = cleanValue.replace(",", ".");
@@ -96,7 +96,7 @@ console.log(parseDiscount("100")); // 100
 console.log(parseDiscount("150")); //null
 console.log(parseDiscount("-5")); // null
 console.log(parseDiscount("Luna")); // null
-console.log(parseDiscount("")); // null
+console.log(parseDiscount("")); // 0
 console.log(parseDiscount("12,5")); // 12.5
 
 function getFinalPrice(price, discount) {
