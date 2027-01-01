@@ -43,8 +43,94 @@ function getCartTotal(cart) {
   return total;
 }
 
-
 console.log(getCartTotal(cart)); // 180
 console.log(getCartTotal([{ name: "молоко", price: 45, quantity: 3 }])); // 135
 console.log(getCartTotal([{ name: "сік", price: 50, quantity: 0 }])); // 0
 console.log(getCartTotal([])); // 0
+
+
+function countWeeks(price, perWeek) {
+  let saved = 0;
+  let weeks = 0;
+
+  while (saved < price) {
+    saved += perWeek;
+    weeks += 1;
+  }
+
+  return weeks;
+}
+
+console.log(countWeeks(500, 200)); // 3
+console.log(countWeeks(400, 200)); // 2
+console.log(countWeeks(0, 200)); // 0
+
+const fruitPrices = { apple: 40, pear: 60 };   // ціни на фрукти
+const fruitKey = "pear";
+
+console.log(fruitKey);              //  pear
+console.log(fruitPrices.pear);      //  60
+console.log(fruitPrices[fruitKey]); //  60
+
+function getTotalStock(products) {
+    let total = 0;
+    for (const key in products) {
+        total += products[key];
+    }
+    return total;
+}
+
+console.log(getTotalStock({ bread: 5, cheese: 0, milk: 12 })); // 17
+console.log(getTotalStock({ apple: 3 }));                      // 3
+console.log(getTotalStock({}));                                // 0
+
+function countDays(stock, soldPerDay) {
+  let left = stock;
+  let days = 0;
+
+  while (left > 0) {
+    left -= soldPerDay;
+    days += 1;
+  }
+  return days;
+}
+
+console.log("Днів: " + countDays(10, 4));
+
+function countItems(freeFrom, price) {
+  let total = 0;
+  let items = 0;
+
+  while (total < freeFrom) {
+    total += price;
+    items += 1;
+  }
+
+  return items;
+}
+console.log("Товарів: " + countItems(1000, 300)); // Товарів: 4
+
+const warehouse = { tea: 12, coffee: 5, cocoa: 8 };
+
+function getStockTotal(stock) {
+  let total = 0;
+  for (const key in stock) {
+    total += stock[key];
+  }
+  return total;
+}
+
+console.log("Усього на складі: " + getStockTotal(warehouse)); // 25
+
+function getCartSum(cart) {
+  let sum = 0;
+
+  for (const key in cart) {
+    sum += cart[key];
+  }
+  return sum;
+}
+
+const myCart = { bread: 30, milk: 45, cheese: 120 };
+
+console.log("Сума: " + getCartSum(myCart));
