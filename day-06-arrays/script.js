@@ -48,7 +48,6 @@ console.log(getCartTotal([{ name: "молоко", price: 45, quantity: 3 }])); /
 console.log(getCartTotal([{ name: "сік", price: 50, quantity: 0 }])); // 0
 console.log(getCartTotal([])); // 0
 
-
 function countWeeks(price, perWeek) {
   let saved = 0;
   let weeks = 0;
@@ -65,24 +64,24 @@ console.log(countWeeks(500, 200)); // 3
 console.log(countWeeks(400, 200)); // 2
 console.log(countWeeks(0, 200)); // 0
 
-const fruitPrices = { apple: 40, pear: 60 };   // ціни на фрукти
+const fruitPrices = { apple: 40, pear: 60 }; // ціни на фрукти
 const fruitKey = "pear";
 
-console.log(fruitKey);              //  pear
-console.log(fruitPrices.pear);      //  60
+console.log(fruitKey); //  pear
+console.log(fruitPrices.pear); //  60
 console.log(fruitPrices[fruitKey]); //  60
 
 function getTotalStock(products) {
-    let total = 0;
-    for (const key in products) {
-        total += products[key];
-    }
-    return total;
+  let total = 0;
+  for (const key in products) {
+    total += products[key];
+  }
+  return total;
 }
 
 console.log(getTotalStock({ bread: 5, cheese: 0, milk: 12 })); // 17
-console.log(getTotalStock({ apple: 3 }));                      // 3
-console.log(getTotalStock({}));                                // 0
+console.log(getTotalStock({ apple: 3 })); // 3
+console.log(getTotalStock({})); // 0
 
 function countDays(stock, soldPerDay) {
   let left = stock;
@@ -134,3 +133,38 @@ function getCartSum(cart) {
 const myCart = { bread: 30, milk: 45, cheese: 120 };
 
 console.log("Сума: " + getCartSum(myCart));
+
+//push, includes
+
+function addToFavorites(favorites, product) {
+  if (favorites.includes(product)) {
+    return "Уже в обраному: " + product;
+  }
+
+  favorites.push(product);
+  return "Додано: " + product;
+}
+
+const myFavorites = ["чай", "кава"];
+
+console.log(addToFavorites(myFavorites, "какао")); // Додано: какао
+console.log(addToFavorites(myFavorites, "чай")); // Уже в обраному: чай
+console.log("Обране: " + myFavorites.join(", ")); // Обране: чай, кава, какао
+
+//forEach
+const catalog = [
+  { name: "чай", price: 80 },
+  { name: "кава", price: 250 },
+];
+
+function showItem(item) {
+  console.log(item.name + ": " + item.price + " грн");
+}
+
+catalog.forEach(showItem);
+
+// передбачення:
+// чай: 80 грн
+// кава: 250 грн
+
+//forEach =>
